@@ -1,0 +1,21 @@
+$kind: http-request
+name: http://localhost/statlumina/api/box_scores.php
+description: ""
+url: http://localhost/statlumina/api/box_scores.php
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"player_id\": 5,\r
+
+    \    \"game_id\": 2,\r
+
+    \    \"points\": 15,\r
+
+    \    \"rebounds\": 6,\r
+
+    \    \"assists\": 4\r
+
+    }"
+order: 1000

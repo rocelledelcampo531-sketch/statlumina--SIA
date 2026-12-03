@@ -1,0 +1,19 @@
+
+# Private database configuration
+api/config.local.php
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# React dependencies and build files
+node_modules/
+dist/
+
+# Logs
+*.log
+
+# Windows and Mac files
+.DS_Store
+Thumbs.db
