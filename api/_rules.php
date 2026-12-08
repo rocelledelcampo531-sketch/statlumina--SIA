@@ -13,7 +13,7 @@ function require_assigned_game(int $gameId, int $scorerId): void
 
     $stmt->execute([$gameId, $scorerId]);
 
-    if (!$stmt->fetch()) {  
+    if (!$stmt->fetch()) {
         json_out([
             'error' => 'You are not assigned to this game'
         ], 403);
@@ -54,7 +54,7 @@ function require_existing_game(int $gameId): void
 
     $stmt->execute([$gameId]);
 
-    if (!$stmt->fetch()) {  
+    if (!$stmt->fetch()) {
         json_out(['error' => 'Game does not exist'], 404);
     }
 }

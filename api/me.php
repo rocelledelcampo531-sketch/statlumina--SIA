@@ -1,6 +1,7 @@
 
 <?php
 
+require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/_auth.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {

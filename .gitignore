@@ -10,6 +10,8 @@ api/config.local.php
 # React dependencies and build files
 node_modules/
 dist/
+!frontend/dist/
+!frontend/dist/**
 
 # Logs
 *.log
@@ -17,3 +19,7 @@ dist/
 # Windows and Mac files
 .DS_Store
 Thumbs.db
+
+# Local backup files
+*.backup
+database.sql.backup-*

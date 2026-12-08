@@ -34,4 +34,3 @@ StatLumina automatically calculates each player's per-game averages for points, 
 ```
 ## Activity 4
 Added REST API endpoints, database schema, and Postman test screenshots.
-

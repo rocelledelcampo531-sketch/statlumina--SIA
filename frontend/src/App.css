@@ -473,3 +473,191 @@ button:disabled {
         width: 92%;
     }
 }
+
+
+/* =========================================
+   STATLUMINA - PLAYER STATISTICS
+   Additional styles only.
+   Existing design remains unchanged.
+========================================= */
+
+.statistics-section {
+    margin-top: 40px;
+}
+
+.stats-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e1e6ed;
+    border-radius: 12px;
+    background: white;
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.stats-table th,
+.stats-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 14px;
+}
+
+.stats-table th {
+    background: #183b62;
+    color: white;
+    font-weight: 600;
+}
+
+.stats-table td {
+    color: #4b5563;
+}
+
+.stats-table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.stats-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   LEAGUE LEADERS
+========================================= */
+
+.leaders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.leader-card {
+    padding: 22px;
+    border: 1px solid #e1e6ed;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(25, 45, 70, 0.04);
+}
+
+.leader-card h3 {
+    margin: 0 0 18px;
+    color: #205b91;
+    font-size: 19px;
+}
+
+.leader-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.leader-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.leader-item:last-child {
+    border-bottom: none;
+}
+
+.leader-rank {
+    min-width: 35px;
+    color: #205b91;
+    font-weight: 700;
+}
+
+.leader-player {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.leader-player strong {
+    color: #202938;
+    font-size: 14px;
+}
+
+.leader-player small {
+    color: #738094;
+    font-size: 12px;
+}
+
+.leader-average {
+    color: #205b91;
+    text-align: right;
+    font-size: 15px;
+}
+
+.leader-average small {
+    display: block;
+    margin-top: 3px;
+    color: #8993a2;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   PUBLIC VIEW BUTTON
+========================================= */
+
+.public-view-button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   RESPONSIVE STATISTICS
+========================================= */
+
+@media (max-width: 700px) {
+    .statistics-section {
+        margin-top: 30px;
+    }
+    .leaders-grid {
+        grid-template-columns: 1fr;
+    }
+    .stats-table th,
+    .stats-table td {
+        padding: 11px 12px;
+        font-size: 12px;
+    }
+}
+
+/* PASSWORD EYE ICON */
+
+.login-card .password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.login-card .password-input-wrapper input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 45px;
+}
+
+.login-card .password-input-wrapper .password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    color: #697586;
+}

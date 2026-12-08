@@ -1,5 +1,6 @@
 <?php
 
+require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/_rules.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -78,11 +79,19 @@ switch ($method) {
              LIMIT ? OFFSET ?"
         );
 
-        $queryParams = $params;
-        $queryParams[] = $perPage;
-        $queryParams[] = $offset;
+        // Bind search/filter parameters.
+foreach ($params as $index => $value) {
+    $stmt->bindValue($index + 1, $value);
+}
 
-        $stmt->execute($queryParams);
+// Bind LIMIT and OFFSET as integers.
+$limitPosition = count($params) + 1;
+$offsetPosition = count($params) + 2;
+
+$stmt->bindValue($limitPosition, $perPage, PDO::PARAM_INT);
+$stmt->bindValue($offsetPosition, $offset, PDO::PARAM_INT);
+
+$stmt->execute();
 
         json_out([
             'games' => $stmt->fetchAll(),

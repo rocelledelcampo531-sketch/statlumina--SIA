@@ -1,5 +1,6 @@
 <?php
 
+require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/_rules.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -113,8 +114,10 @@ function validate_game_player(int $gameId, int $playerId): void
 */
 
 switch ($method) {
-
     case 'GET':
+
+        // Only Admin and Scorer can view box scores.
+        $user = require_role(['admin', 'scorer']);
 
         $page = filter_var(
             $_GET['page'] ?? 1,
@@ -131,39 +134,57 @@ switch ($method) {
         $search = trim($_GET['search'] ?? '');
         $keyword = '%' . $search . '%';
 
+        // Base search condition.
+        $where = "(players.player_name LIKE ? OR teams.team_name LIKE ?)";
+        $params = [$keyword, $keyword];
+
+        // Scorers can only view their assigned games.
+        if ($user['role'] === 'scorer') {
+            $where .= " AND games.assigned_scorer_id = ?";
+            $params[] = (int) $user['id'];
+        }
+
+        // Count records.
         $countStmt = db()->prepare(
             "SELECT COUNT(*)
              FROM box_scores
              JOIN players ON box_scores.player_id = players.id
              JOIN teams ON players.team_id = teams.id
-             WHERE players.player_name LIKE ?
-             OR teams.team_name LIKE ?"
+             JOIN games ON box_scores.game_id = games.id
+             WHERE $where"
         );
 
-        $countStmt->execute([$keyword, $keyword]);
+        $countStmt->execute($params);
 
         $totalRecords = (int) $countStmt->fetchColumn();
 
+        // Get box score records.
         $stmt = db()->prepare(
             "SELECT box_scores.*,
-                    players.player_name,
-                    players.jersey_number,
-                    teams.team_name,
-                    games.game_date
-             FROM box_scores
-             JOIN players ON box_scores.player_id = players.id
-             JOIN teams ON players.team_id = teams.id
-             JOIN games ON box_scores.game_id = games.id
-             WHERE players.player_name LIKE ?
-             OR teams.team_name LIKE ?
-             ORDER BY box_scores.id DESC
-             LIMIT ? OFFSET ?"
+            players.player_name,
+            players.jersey_number,
+            teams.team_name,
+            games.game_date
+     FROM box_scores
+     JOIN players ON box_scores.player_id = players.id
+     JOIN teams ON players.team_id = teams.id
+     JOIN games ON box_scores.game_id = games.id
+     WHERE $where
+     ORDER BY box_scores.id DESC
+     LIMIT ? OFFSET ?"
+
         );
 
-        $stmt->bindValue(1, $keyword, PDO::PARAM_STR);
-        $stmt->bindValue(2, $keyword, PDO::PARAM_STR);
-        $stmt->bindValue(3, $limit, PDO::PARAM_INT);
-        $stmt->bindValue(4, $offset, PDO::PARAM_INT);
+        foreach ($params as $index => $value) {
+            $stmt->bindValue(
+                $index + 1,
+                $value,
+                is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR
+            );
+        }
+
+        $stmt->bindValue(count($params) + 1, $limit, PDO::PARAM_INT);
+        $stmt->bindValue(count($params) + 2, $offset, PDO::PARAM_INT);
 
         $stmt->execute();
 

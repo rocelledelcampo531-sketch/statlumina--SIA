@@ -1,6 +1,7 @@
+
 <?php
 
-require_once __DIR__ . '/_db.php';
+require_once __DIR__ . '/db.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -15,7 +16,11 @@ function require_login(): array
         !isset($user['id'], $user['username'], $user['role']) ||
         !is_numeric($user['id']) ||
         (int) $user['id'] <= 0 ||
-        !in_array($user['role'], ['admin', 'scorer'], true)
+        !in_array(
+            $user['role'],
+            ['admin', 'scorer', 'viewer'],
+            true
+        )
     ) {
         json_out(['error' => 'Please log in first'], 401);
     }

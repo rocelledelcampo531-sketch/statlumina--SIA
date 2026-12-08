@@ -7,6 +7,16 @@
 -- Do NOT add CREATE DATABASE or USE statements.
 
 -- ==========================================
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS box_scores;
+DROP TABLE IF EXISTS games;
+DROP TABLE IF EXISTS players;
+DROP TABLE IF EXISTS teams;
+DROP TABLE IF EXISTS users;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
 -- USERS TABLE
 -- ==========================================
 
@@ -103,9 +113,12 @@ CREATE TABLE box_scores (
 -- ==========================================
 
 INSERT INTO users (username, password, role) VALUES
-('admin', '$2y$12$nb0n0e2go6cKym8KBk3OR.LLBNbW643Sq/CGNaYQ5p.RF4Kt2mIa2', 'admin'),
-('scorer1', '$2y$12$tOK2v6IppowTLQoH07BrEuvy8TauZ1cN2ar0u0cRgTwvOQoNb7wmO', 'scorer'),
-('scorer2', '$2y$12$tOK2v6IppowTLQoH07BrEuvy8TauZ1cN2ar0u0cRgTwvOQoNb7wmO', 'scorer');
+('admin', '$2y$10$TPk7evx51RuuKVLqmpur3u49cnykoa9378JtPr4ZiXjrrjBUQeiRq', 'admin'),
+('scorer', '$2y$10$gPf1Dj1zSt6Q6OjRf1bV2uMRq53KXGLNOIBzmXSje/s4.D4gAL8hm', 'scorer');
+
+-- DEMO LOGIN CREDENTIALS FOR INSTRUCTOR
+-- Admin username: admin | Password: admin123
+-- Scorer username: scorer | Password: scorer123
 
 -- ==========================================
 -- SAMPLE TEAMS
@@ -136,8 +149,8 @@ INSERT INTO games
 (home_team_id, away_team_id, game_date, assigned_scorer_id, status)
 VALUES
 (1, 2, '2026-11-20 15:00:00', 2, 'completed'),
-(2, 3, '2026-11-21 15:00:00', 3, 'completed'),
-(1, 3, '2026-12-01 15:00:00', 2, 'scheduled');
+(2, 3, '2026-11-21 15:00:00', 2, 'completed'),
+(1, 3, '2026-12-10 15:00:00', 2, 'scheduled');
 
 -- ==========================================
 -- SAMPLE BOX SCORES
@@ -158,26 +171,14 @@ VALUES
 -- STATLUMINA RULE TEST CASES
 -- ==========================================
 
+
 -- PASS CASES:
 -- 1. Player One belongs to Eagles (team_id = 1).
--- 2. Scorer1 (user_id = 2) is assigned to Game 1.
+-- 2. Scorer (user_id = 2) is assigned to Game 1.
 -- 3. Player One can receive a score in Game 1.
 -- 4. Eagles and Tigers are different teams.
 
 -- FAIL CASES:
--- 1. Duplicate jersey number for the same team.
---    Expected: HTTP 409.
---
--- 2. Scorer2 attempts to modify Game 1,
---    which is assigned to Scorer1.
---    Expected: HTTP 403.
---
--- 3. A player from an unrelated team is added
---    to a game's box scores.
---    Expected: HTTP 422.
---
--- 4. Home team and away team are identical.
---    Expected: HTTP 422.
---
--- 5. Negative points, rebounds, or assists.
---    Expected: HTTP 422.
+-- 1. A player who does not belong to either team cannot receive a score.
+-- 2. Another scorer cannot modify Game 1 because it is assigned to a different scorer.
+-- 3. A scorer cannot manage teams, players, or game schedules.

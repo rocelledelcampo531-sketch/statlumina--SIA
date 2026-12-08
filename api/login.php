@@ -1,5 +1,7 @@
+
 <?php
 
+require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/_auth.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -24,7 +26,8 @@ if (
 $stmt = db()->prepare(
     "SELECT id, username, password, role
      FROM users
-     WHERE username = ?"
+     WHERE username = ?
+     LIMIT 1"
 );
 
 $stmt->execute([$username]);
@@ -34,7 +37,7 @@ $user = $stmt->fetch();
 if (
     !$user ||
     !password_verify($password, $user['password']) ||
-    !in_array($user['role'], ['admin', 'scorer'], true)
+    !in_array($user['role'], ['admin', 'scorer', 'viewer'], true)
 ) {
     json_out([
         'error' => 'Invalid username or password'

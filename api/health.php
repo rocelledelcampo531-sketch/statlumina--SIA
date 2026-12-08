@@ -1,7 +1,7 @@
 
 <?php
 
-require __DIR__ . '/_db.php';
+require __DIR__ . '/db.php';
 
 try {
 
@@ -24,6 +24,6 @@ try {
 
 // Activity 4: REST API endpoints verified
 
-// Activity 4: ACTIVITY #4 – THE API (api/ folder)
+// Activity 4: ACTIVITY #4 ï¿½ THE API (api/ folder)
 
 // ACTIVITY #4 - THE API
